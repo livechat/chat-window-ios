@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA0000000000000000000002 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* MapKit.framework */; };
 		8E0564D8222E9E5500E1982E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0564D7222E9E5500E1982E /* AppDelegate.swift */; };
 		8E0564DA222E9E5500E1982E /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0564D9222E9E5500E1982E /* ViewController.swift */; };
 		8E0564DD222E9E5500E1982E /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8E0564DB222E9E5500E1982E /* Main.storyboard */; };
@@ -31,6 +32,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AA0000000000000000000001 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		8E0564D4222E9E5500E1982E /* LCWidget-Carthage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "LCWidget-Carthage.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		8E0564D7222E9E5500E1982E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8E0564D9222E9E5500E1982E /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -46,6 +48,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA0000000000000000000002 /* MapKit.framework in Frameworks */,
 				8E621F482D01F1AE007A78E9 /* LiveChat.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -56,6 +59,7 @@
 		8E0564CB222E9E5500E1982E = {
 			isa = PBXGroup;
 			children = (
+				AA0000000000000000000001 /* MapKit.framework */,
 				8E0564D6222E9E5500E1982E /* LCWidget-Carthage */,
 				8E621F462D01F1AE007A78E9 /* Frameworks */,
 				8E0564D5222E9E5500E1982E /* Products */,

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA0000000000000000000002 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* MapKit.framework */; };
 		280F8FC8577E825BBFD236AB /* Pods_Example_Swift.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7F4ADE5908A68F41EF91CE94 /* Pods_Example_Swift.framework */; };
 		58C3C54B1E6D797300252D80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C3C54A1E6D797300252D80 /* AppDelegate.swift */; };
 		58C3C54D1E6D797300252D80 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C3C54C1E6D797300252D80 /* ViewController.swift */; };
@@ -16,6 +17,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		AA0000000000000000000001 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		1AE48281D1755D9A175344E8 /* Pods-Example-Swift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Example-Swift.release.xcconfig"; path = "Pods/Target Support Files/Pods-Example-Swift/Pods-Example-Swift.release.xcconfig"; sourceTree = "<group>"; };
 		58C3C5471E6D797300252D80 /* Example-Swift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Example-Swift.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		58C3C54A1E6D797300252D80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -33,6 +35,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA0000000000000000000002 /* MapKit.framework in Frameworks */,
 				280F8FC8577E825BBFD236AB /* Pods_Example_Swift.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -43,6 +46,7 @@
 		58C3C53E1E6D797300252D80 = {
 			isa = PBXGroup;
 			children = (
+				AA0000000000000000000001 /* MapKit.framework */,
 				58C3C5491E6D797300252D80 /* Example-Swift */,
 				58C3C5481E6D797300252D80 /* Products */,
 				61A4C15FB0B99B459C77FA5A /* Pods */,

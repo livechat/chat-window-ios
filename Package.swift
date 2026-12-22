@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "LiveChat",
     platforms: [
-        .iOS(.v15)
+        .iOS("15.6")
     ],
     products: [
         .library(
