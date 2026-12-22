@@ -7,10 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA0000000000000000000002 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* MapKit.framework */; };
 		8E2A3FC22CFE111D0047F819 /* LiveChat in Frameworks */ = {isa = PBXBuildFile; productRef = 8E2A3FC12CFE111D0047F819 /* LiveChat */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		AA0000000000000000000001 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		8E2A3F982CFE103F0047F819 /* Example-SPM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Example-SPM.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -40,6 +42,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA0000000000000000000002 /* MapKit.framework in Frameworks */,
 				8E2A3FC22CFE111D0047F819 /* LiveChat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -50,6 +53,7 @@
 		8E2A3F8F2CFE103F0047F819 = {
 			isa = PBXGroup;
 			children = (
+				AA0000000000000000000001 /* MapKit.framework */,
 				8E2A3F9A2CFE103F0047F819 /* Example-SPM */,
 				8E2A3F992CFE103F0047F819 /* Products */,
 			);
