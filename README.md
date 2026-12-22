@@ -21,7 +21,6 @@ If you use [Carthage](https://github.com/Carthage/Carthage) to manage your depen
 
 ```
 github "livechat/chat-window-ios" ~> 2.0.26
-github "livechat/chat-window-ios" ~> 2.0.26
 ```
 
 Make sure you have added `LiveChat.framework` to the "_Linked Frameworks and Libraries_" section of your target, and have include it in your Carthage framework copying build phase.
@@ -40,17 +39,17 @@ You can integrate iOS chat widget into your project manually without using a dep
 
 #### Swift
 
-Just drag all files from the `LiveChat/Sources` directory into your project.
+Just drag all files from the `Sources` directory into your project.
 
 #### Objective-C
 
-Drag all files from the `LiveChat/Sources` directory into your project. When adding first `*.swift` file to Objective-C project, Xcode will ask you to create a Bridging Header. It is not necessary for chat widget to work, so you can decline unless you plan to call Swift code from Objective-C. More information about bridging headers and Swift and Objective-C interoperability can be found [here](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html). You need to put the following import statement: `#import "<Your Project Name>-Swift.h"` at the top of your .m file.
+Drag all files from the `Sources` directory into your project. When adding first `*.swift` file to Objective-C project, Xcode will ask you to create a Bridging Header. It is not necessary for chat widget to work, so you can decline unless you plan to call Swift code from Objective-C. More information about bridging headers and Swift and Objective-C interoperability can be found [here](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html). You need to put the following import statement: `#import "<Your Project Name>-Swift.h"` at the top of your .m file.
 
 Also, for Objective-C projects, you need to set the **Embedded Content Contains Swift Code** flag in your project to `Yes` (found under **Build Options** in the **Build Settings** tab).
 
 ## Usage
 
-### Initalization
+### Initialization
 
 ```swift
 import LiveChat
@@ -66,13 +65,13 @@ LiveChat.presentChat()
 
 ### Presenting Chat Widget within client app view hierarchy
 
-You can also take over the a responsibility for widget presentation within you app. To do so you have to set the `customPresentationStyleEnabled` flag to `true`.
+You can also take over responsibility for widget presentation within your app. To do so you have to set the `customPresentationStyleEnabled` flag to `true`.
 This flag will disable the default widget's presentation behavior and leave that logic up to you. You can now access the `chatViewController` property and define your own presentation style.
 
 When `customPresentationStyleEnabled` is set to `false` then `chatViewController` has a value of `nil`.
 
 ```swift
-class YOUR_CLASS_NAME : UIViewControler, LiveChatDelegate { // Your class need to implement LiveChatDelegate protocol
+class YOUR_CLASS_NAME : UIViewController, LiveChatDelegate { // Your class need to implement LiveChatDelegate protocol
 
     @IBAction func openChat(_ sender: Any) {  
         LiveChat.delegate = self
@@ -92,7 +91,7 @@ class YOUR_CLASS_NAME : UIViewControler, LiveChatDelegate { // Your class need t
 ```
 
 ### Using UIWindowSceneDelegate
-If your app is using UIWindowScene API you need to perform additional configuration steps in you window scene delegate class.
+If your app is using UIWindowScene API you need to perform additional configuration steps in your window scene delegate class.
 
 ```swift
 
@@ -130,11 +129,11 @@ LiveChat.groupId = "77"
 
 ### Notifying the user about the agent's response
 
-You can notifiy your user about agent response if chat was minimized by the user. To handle the incoming messages, your class must implement `LiveChatDelegate` protocol and set itself as `LiveChat.delegate`.
+You can notify your user about agent response if chat was minimized by the user. To handle the incoming messages, your class must implement `LiveChatDelegate` protocol and set itself as `LiveChat.delegate`.
 
 ```swift
-class YOUR_CLASS_NAME : LiveChatDelegate { // Your class need to implement LiveChatDelegate protocol
-	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+class YOUR_CLASS_NAME : NSObject, LiveChatDelegate { // Your class need to implement LiveChatDelegate protocol
+	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 		LiveChat.licenseId = "YOUR_LICENSE_ID"
 		LiveChat.delegate = self // Set self as delegate
 
@@ -162,13 +161,13 @@ Sample message structure.
 }
 ```
 
-### Handling chat window resence events
+### Handling chat window presence events
 
 On the SDK level it's also possible to handle chat window presence events. To do so, your class must implement `LiveChatDelegate` protocol and set itself as `LiveChat.delegate`.
 
 ```swift
-class YOUR_CLASS_NAME : LiveChatDelegate { // Your class need to implement LiveChatDelegate protocol
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+class YOUR_CLASS_NAME : NSObject, LiveChatDelegate { // Your class need to implement LiveChatDelegate protocol
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         LiveChat.licenseId = "YOUR_LICENSE_ID"
         LiveChat.delegate = self // Set self as delegate
 
@@ -203,21 +202,21 @@ func handle(URL: URL) {
 SDK will use this method to report unhandled widget errors. 
 
 ```swift
-func loadingDidFail(with errror: Error) {
-    print("Chat loading failure \(errror)")
+func chatLoadingFailed(with error: Error) {
+    print("Chat loading failure \(error)")
     // Handle error here
 }
 ```
 
 ### Sending files from device library
 
-If you have file sharing enabled for the visitors, you should provide usage description by including `NSPhotoLibraryUsageDescription` (`Privacy - Photo Library Usage Description`), `NSCameraUsageDescription` (`Privacy - Camera Usage Description`) and `NSMicrophoneUsageDescription` (`Privacy - Microphone Usage Description`) keys in your `Info.plist` file to avoid crash on iOS 10 or higher. You can check `Info.plist` files in example projects.
+If you have file sharing enabled for the visitors, you should provide usage description by including `NSPhotoLibraryUsageDescription` (`Privacy - Photo Library Usage Description`), `NSCameraUsageDescription` (`Privacy - Camera Usage Description`) and `NSMicrophoneUsageDescription` (`Privacy - Microphone Usage Description`) keys in your `Info.plist` file to avoid a crash. You can check `Info.plist` files in example projects.
 
 ## Third party integrations
 
 ### Snap Call
 
-LiveChat SDK offers built in Snap Call (https://snapcall.io) integration. To benefit from that feature you have to prepare you application for requesting a mic permission from the user.
+LiveChat SDK offers built in Snap Call (https://snapcall.io) integration. To benefit from that feature you have to prepare your application for requesting a mic permission from the user.
 That can be done by adding `NSMicrophoneUsageDescription` and `NSCameraUsageDescription` keys to the `Info.plist` file. 
 
 ## Sample Apps
